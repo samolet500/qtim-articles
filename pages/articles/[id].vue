@@ -7,7 +7,7 @@ const config = useRuntimeConfig();
 const API_URL = config.public.apiBase;
 
 const { data: article, pending } = await useAsyncData<IArticle>(
-  `article-${pageId}`,
+  `article-${pageId.value}`,
   () => $fetch(`${API_URL}/posts/${pageId.value}`)
 );
 
